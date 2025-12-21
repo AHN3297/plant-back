@@ -1,9 +1,11 @@
 package com.kh.plantWiki.global.file.util;
 
-import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import org.springframework.stereotype.Component;
+
+@Component
 public class RenamePolicy {
 	
 	public String rename(String originFilename) {
