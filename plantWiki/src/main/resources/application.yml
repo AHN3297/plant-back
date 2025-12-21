@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: plantWiki
+  profiles:
+    include:
+    - private
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+  
+  mvc:
+    static-path-pattern: /uploads/**
+  
+  web:
+    resources:
+      static-locations: file:uploads/
+      
+mybatis:
+  configuration:
+    jdbc-type-for-null: VARCHAR
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  type-aliases-package: com.example.demo.*.model.vo, com.example.demo.*.model.dto
+  mapper-locations: classpath:mapper/**/*.xml
+  
+server:
+  port: 8080
+  
