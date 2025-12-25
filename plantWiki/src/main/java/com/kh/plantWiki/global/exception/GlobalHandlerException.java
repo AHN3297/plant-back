@@ -14,15 +14,12 @@ import lombok.extern.slf4j.Slf4j;
 public class GlobalHandlerException {
 
 	/* 공통 응답 포맷 */
-	private ResponseEntity<ApiResponse<?>> createErrorResponseEntity(Exception e, HttpStatus status) {
-		ApiResponse<?> error = ApiResponse.failure(e.getMessage());
-		return ResponseEntity.status(status).body(error);
+	private ResponseEntity<ApiResponse<Object>> createErrorResponseEntity(Exception e, HttpStatus status) {
+		return ApiResponse.failure(e.getMessage(), status);
 	}
-	
 	// 잘못된 상태 전달시
 	@ExceptionHandler(IllegalStateException.class)
-	public ResponseEntity<ApiResponse<?>> handleIllegalArgumentException(IllegalStateException e) {
-		log.error("잘못된 상태 : {}", e.getMessage());
+	public ResponseEntity<ApiResponse<Object>> handleIllegalArgumentException(IllegalStateException e) {
 		return createErrorResponseEntity(e, HttpStatus.BAD_REQUEST);
 	}
 
