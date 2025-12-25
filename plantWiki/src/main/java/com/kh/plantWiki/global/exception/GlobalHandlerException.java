@@ -23,5 +23,8 @@ public class GlobalHandlerException {
 		return createErrorResponseEntity(e, HttpStatus.BAD_REQUEST);
 	}
 
-	
+	@ExceptionHandler(MemberSignUpException.class)
+	public ResponseEntity<ApiResponse<Object>> handleMemberSignUpException(MemberSignUpException e) {
+		return createErrorResponseEntity(e, HttpStatus.BAD_REQUEST);
+	}
 }

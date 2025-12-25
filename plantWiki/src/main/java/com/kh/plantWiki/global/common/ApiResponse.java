@@ -37,11 +37,6 @@ public class ApiResponse<T> {
 							 .body(new ApiResponse<T>(true, "생성 완료", data));
 	}
 	
-	public static <T> ResponseEntity<ApiResponse<T>> created(String message) {
-		return ResponseEntity.status(HttpStatus.CREATED)
-							 .body(new ApiResponse<T>(true,"생성 완료", message));
-	}
-	
 	// 실패 응답
 	public static <T> ResponseEntity<ApiResponse<T>> failure(String message, HttpStatus status) {
 		return ResponseEntity.status(status).body(new ApiResponse<T>(false , message , null));
